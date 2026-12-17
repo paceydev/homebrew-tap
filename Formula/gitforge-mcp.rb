@@ -1,17 +1,17 @@
 class GitforgeMcp < Formula
   desc "Forge-aware MCP tools for CI, pull requests and repository settings"
   homepage "https://github.com/paceydev/gitforge-mcp"
-  version "0.2.3"
+  version "0.2.4"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.3/gitforge-mcp-0.2.3-aarch64-apple-darwin.zip"
-      sha256 "324fdb87eefe6f603c99c16bd5877cc6cb1057b9846d29ed5f806ea0fc138e0e"
+      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.4/gitforge-mcp-0.2.4-aarch64-apple-darwin.zip"
+      sha256 "ad0169ed928ff15b12093abd877b763cca780930f028e57f691d04501425e70f"
     end
     on_intel do
-      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.3/gitforge-mcp-0.2.3-x86_64-apple-darwin.zip"
-      sha256 "d15c1e32b3d03aa0f478898b3301eac2731ed0aea45f895d617d87862d21a349"
+      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.4/gitforge-mcp-0.2.4-x86_64-apple-darwin.zip"
+      sha256 "9cb71599faaebd964060e01eb13404b523589e8875a35eab3637677dc045553c"
     end
   end
 
@@ -20,12 +20,12 @@ class GitforgeMcp < Formula
     depends_on "gcc"
 
     on_arm do
-      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.3/gitforge-mcp-0.2.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "844b055b74ead46fe92303a049b60bad88ad2a0e038eecd598a8eef5569a861b"
+      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.4/gitforge-mcp-0.2.4-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "4015df0991052705911dc84f54fe22efe7cd7808bc9e72e0d01670962d5a89b6"
     end
     on_intel do
-      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.3/gitforge-mcp-0.2.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "038d39f5666273c9bf25ad274a5effbb191b7c6f18b33cd084621d9920a841e3"
+      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.4/gitforge-mcp-0.2.4-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f2d5832016865188e0ae3e16726090ee4c4a1ce3199331e15d652a368f254c73"
     end
   end
 
