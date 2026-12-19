@@ -11,6 +11,7 @@ parser.add_argument("--output", type=Path, default=Path("Formula/gitforge-mcp.rb
 args = parser.parse_args()
 if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", args.version):
     parser.error("expected a stable MAJOR.MINOR.PATCH version")
+with_notices = tuple(map(int, args.version.split("."))) >= (0, 2, 5)
 sums = {}
 for line in args.checksums.read_text().splitlines():
     match = re.fullmatch(r"([a-f0-9]{64})  ([A-Za-z0-9_.-]+)", line)
@@ -45,11 +46,13 @@ lines += [
     '             bin/"gitforge-mcp"',
     '    end',
     '    doc.install "README.md" if File.exist?("README.md")',
+    *(['    doc.install "THIRD-PARTY-NOTICES.txt"'] if with_notices else []),
     '  end',
     '',
     '  test do',
     '    assert_equal "gitforge-mcp #{version}", shell_output("#{bin}/gitforge-mcp --version").strip',
     '    assert_match "stdio", shell_output("#{bin}/gitforge-mcp --help")',
+    *(['    assert_equal (doc/"THIRD-PARTY-NOTICES.txt").read, shell_output("#{bin}/gitforge-mcp --licenses")'] if with_notices else []),
     '  end',
     'end',
 ]

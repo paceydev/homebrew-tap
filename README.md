@@ -19,6 +19,9 @@ Check the installed version:
 "$(brew --prefix)/bin/gitforge-mcp" --version
 ```
 
+Read third-party notices offline with `gitforge-mcp --licenses` or open
+`$(brew --prefix paceydev/tap/gitforge-mcp)/share/doc/gitforge-mcp/THIRD-PARTY-NOTICES.txt`.
+
 If you previously installed with Cargo, `~/.cargo/bin` may appear first on
 PATH. Use `type -a gitforge-mcp` to check which installation your client uses.
 Restart your MCP client after upgrading.
