@@ -1,17 +1,17 @@
 class GitforgeMcp < Formula
   desc "Forge-aware MCP tools for CI, pull requests and repository settings"
   homepage "https://github.com/paceydev/gitforge-mcp"
-  version "0.2.6"
+  version "0.2.7"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.6/gitforge-mcp-0.2.6-aarch64-apple-darwin.zip"
-      sha256 "1400f345c7268abfef306c49254782139580236d93452c8ebc398702b5c18d1a"
+      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.7/gitforge-mcp-0.2.7-aarch64-apple-darwin.zip"
+      sha256 "54996721528253e053e56c13ed80c6dc16db82b348f263fbbbe4f2d660420757"
     end
     on_intel do
-      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.6/gitforge-mcp-0.2.6-x86_64-apple-darwin.zip"
-      sha256 "dfe8df1f0eb0b48d04ba7e9a90dfcb026d1d78e410459168d9b1d7ee245ae083"
+      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.7/gitforge-mcp-0.2.7-x86_64-apple-darwin.zip"
+      sha256 "25b53f8257339ad324cb65e462bf41c265fc1099385412101958a42c04ef8970"
     end
   end
 
@@ -20,12 +20,12 @@ class GitforgeMcp < Formula
     depends_on "gcc"
 
     on_arm do
-      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.6/gitforge-mcp-0.2.6-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d895e0ff94b741430fb10bfdacf0797cb1d5dc6e43ce99611c1388fc7067852a"
+      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.7/gitforge-mcp-0.2.7-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3cd95f2560c6b76a729239a21dd39721eafd92e721eaac975ef77f7984bccb7c"
     end
     on_intel do
-      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.6/gitforge-mcp-0.2.6-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "a5cd3e7f640fc572c29066f3fd1fb3dce103ca80acf2ff71abbddd20eb7fa37f"
+      url "https://github.com/paceydev/gitforge-mcp/releases/download/v0.2.7/gitforge-mcp-0.2.7-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ef8d0d8b330987ba666d3a93f0f57df77f5f464a452cef6e0ab39bb3b7b9bddd"
     end
   end
 
