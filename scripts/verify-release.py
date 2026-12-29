@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Verify all four upstream release artifacts before proposing a formula."""
+import argparse
 import hashlib
 import json
 import re
 import subprocess
 from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--new-only", action="store_true", help="skip downloads for the installed version")
+args = parser.parse_args()
 
 repo = "paceydev/gitforge-mcp"
 def gh(*args):
@@ -17,6 +22,8 @@ version = tag[1:]
 current = re.search(r'  version "([^"]+)"', Path("Formula/gitforge-mcp.rb").read_text())[1]
 if tuple(map(int, version.split('.'))) < tuple(map(int, current.split('.'))):
     raise SystemExit("Refusing to downgrade")
+if args.new_only and current == version:
+    raise SystemExit(0)
 target = Path("/tmp/upstream")
 target.mkdir(exist_ok=True)
 names = [f"gitforge-mcp-{version}-{arch}-{system}.{ext}"
