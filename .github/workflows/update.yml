@@ -17,6 +17,8 @@ jobs:
       contents: write
       actions: write
       checks: read
+      statuses: read
+      pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -35,7 +37,7 @@ jobs:
             exit 0
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Test and merge the verified formula
+      - name: Open, test and merge the verified formula PR
         if: steps.release.outputs.version != ''
         env:
           VERSION: ${{ steps.release.outputs.version }}
@@ -51,20 +53,4 @@ jobs:
             git push "https://github.com/$GH_REPO.git" "HEAD:refs/heads/$branch"
           fi
 
-          # A previous attempt may have left a branch behind. Never merge extra changes.
-          commit=$(gh api "repos/$GH_REPO/commits/$branch")
-          sha=$(jq -er '.sha' <<< "$commit")
-          jq -e --arg tree "$tree" --arg base "$GITHUB_SHA" '
-            .commit.tree.sha == $tree and (.parents | map(.sha)) == [$base]
-          ' <<< "$commit" >/dev/null
-
-          run=$(gh api -H 'X-GitHub-Api-Version: 2026-03-10' \
-            "repos/$GH_REPO/actions/workflows/ci.yml/dispatches" -f ref="$branch" --jq .workflow_run_id)
-          [[ "$run" =~ ^[0-9]+$ ]]
-          gh run watch "$run" --interval 30 --exit-status
-          test "$(gh run view "$run" --json headSha --jq .headSha)" = "$sha"
-          test "$(gh api "repos/$GH_REPO/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
-          git fetch --no-tags "https://github.com/$GH_REPO.git" "refs/heads/$branch"
-          test "$(git rev-parse FETCH_HEAD)" = "$sha"
-          # A normal push enforces the required gate and rejects concurrent main changes.
-          git push "https://github.com/$GH_REPO.git" "$sha:refs/heads/main"
+          TREE="$tree" python3 scripts/release_pr.py
