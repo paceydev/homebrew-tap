@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Open or resume the verified formula PR and merge only its tested head."""
+"""Open or resume a verified update's PR and merge only its tested head."""
 import json
 import os
 import re
 import subprocess
 import time
+
+
+VERIFIED = {
+    "gitforge-mcp": "Verified release attestations and four archive checksums.",
+    "snorq": "Verified the signed update feed and the disk image's checksum.",
+}
 
 
 def require(ok, message):
@@ -29,16 +35,16 @@ def validate(pr, repo, branch, sha, base):
                 and target["sha"] == commit, f"Unexpected PR {side}")
 
 
-def release(version, tree):
+def release(version, tree, name="gitforge-mcp"):
     repo = os.environ["GH_REPO"]
     base = os.environ["GITHUB_SHA"]
     require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version), "Invalid version")
-    branch = f"codex/gitforge-mcp-{version}"
+    branch = f"codex/{name}-{version}"
     commit = api(f"commits/{branch}")
     sha = commit["sha"]
     require(commit["commit"]["tree"]["sha"] == tree and
             [p["sha"] for p in commit["parents"]] == [base],
-            "Branch differs from the verified formula or main moved")
+            "Branch differs from the verified update or main moved")
 
     # A maintainer closing the PR is a stop signal, even on the next hourly run.
     prs = api("pulls", "--method", "GET", "-f", "state=all", "-f",
@@ -48,9 +54,8 @@ def release(version, tree):
         pr = prs[0]
     else:
         pr = api("pulls", "-f", f"head={branch}", "-f", "base=main",
-                 "-f", f"title=Update gitforge-mcp to {version}",
-                 "-f", "body=Verified release attestations and four archive checksums. "
-                 "Formula CI must pass before automatic merge.")
+                 "-f", f"title=Update {name} to {version}",
+                 "-f", f"body={VERIFIED[name]} Formula CI must pass before automatic merge.")
     validate(pr, repo, branch, sha, base)
     number = str(pr["number"])
     print(pr["html_url"], flush=True)
@@ -88,4 +93,4 @@ def release(version, tree):
 
 
 if __name__ == "__main__":
-    release(os.environ["VERSION"], os.environ["TREE"])
+    release(os.environ["VERSION"], os.environ["TREE"], os.environ.get("NAME", "gitforge-mcp"))
