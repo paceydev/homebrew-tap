@@ -70,6 +70,11 @@ class ReleasePR(unittest.TestCase):
         self.release()
         self.assertEqual((self.created, self.merged), (1, 2))
 
+    def test_snorq_has_its_own_branch(self):
+        self.branch = self.pr["head"]["ref"] = self.run["head_branch"] = "codex/snorq-1.2.3"
+        release_pr.release("1.2.3", "tree", "snorq")
+        self.assertEqual((self.created, self.merged), (1, 1))
+
     def test_closed_draft_or_foreign(self):
         for changes in [{"state": "closed"}, {"draft": True}, {"user": {"login": "other"}},
                         {"base": dict(self.pr["base"], ref="other")},

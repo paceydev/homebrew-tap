@@ -26,7 +26,9 @@ jobs:
           persist-credentials: false
       - name: Test the release PR safeguards
         if: matrix.os == 'ubuntu-22.04'
-        run: python3 scripts/test_release_pr.py
+        run: |
+          python3 scripts/test_release_pr.py
+          python3 scripts/test_update_snorq.py
       - uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c # 2026.07.10.1
       - name: Install tap from this checkout
         run: |
@@ -58,11 +60,37 @@ jobs:
           brew test paceydev/tap/gitforge-mcp
           brew uninstall paceydev/tap/gitforge-mcp
           test ! -e "$(brew --prefix)/bin/gitforge-mcp"
+  cask:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c # 2026.07.10.1
+      - name: Check the Snorq cask
+        run: |
+          brew trust --cask paceydev/tap/snorq
+          brew style --cask paceydev/tap/snorq
+          brew audit --cask --online paceydev/tap/snorq
+      - name: Install, run and remove Snorq
+        run: |
+          brew install --cask paceydev/tap/snorq
+          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/snorq.rb)
+          test "$("$(brew --prefix)/bin/snorq" --version)" = "snorq $version"
+          spctl --assess --verbose /Applications/Snorq.app
+          brew uninstall --cask paceydev/tap/snorq
+          test ! -e /Applications/Snorq.app
+          test ! -e "$(brew --prefix)/bin/snorq"
   gate:
     if: always()
-    needs: install
+    needs: [install, cask]
     runs-on: ubuntu-22.04
     steps:
       - env:
-          RESULT: ${{ needs.install.result }}
-        run: test "$RESULT" = success
+          INSTALL: ${{ needs.install.result }}
+          CASK: ${{ needs.cask.result }}
+        run: test "$INSTALL" = success && test "$CASK" = success
